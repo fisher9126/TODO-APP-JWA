@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title>Todo List</title>
+</head>
+<body>
+
+<h2>Danh sách công việc</h2>
+
+<p th:if="${message}" th:text="${message}"></p>
+
+<table border="1">
+  <tr>
+    <th>Nội dung</th>
+    <th>Hạn</th>
+    <th>Status</th>
+    <th>Priority</th>
+    <th>Action</th>
+  </tr>
+
+  <tr th:each="todo : ${todos}">
+    <td th:text="${todo.content}"></td>
+    <td th:text="${todo.dueDate}"></td>
+    <td th:text="${todo.status}"></td>
+    <td th:text="${todo.priority}"></td>
+
+    <td>
+      <a th:href="@{/edit/{id}(id=${todo.id})}">Sửa</a>
+
+      <a th:href="@{/delete/{id}(id=${todo.id})}"
+         onclick="return confirm('Xóa thật không?')">
+        Xóa
+      </a>
+    </td>
+  </tr>
+</table>
+
+<hr>
+
+<h3>Thêm công việc</h3>
+
+<form th:action="@{/add}" th:object="${todo}" method="post">
+
+  <div>
+    Nội dung:
+    <input type="text" th:field="*{content}">
+    <span th:errors="*{content}"></span>
+  </div>
+
+  <div>
+    Hạn:
+    <input type="date" th:field="*{dueDate}">
+    <span th:errors="*{dueDate}"></span>
+  </div>
+
+  <div>
+    Status:
+    <input type="text" th:field="*{status}">
+  </div>
+
+  <div>
+    Priority:
+    <input type="text" th:field="*{priority}">
+  </div>
+
+  <button type="submit">Thêm</button>
+</form>
+
+</body>
+</html>

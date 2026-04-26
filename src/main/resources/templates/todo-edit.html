@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Todo</title>
+</head>
+<body>
+
+<h2>Sửa công việc</h2>
+
+<form th:action="@{/update}" th:object="${todo}" method="post">
+
+
+    <input type="hidden" th:field="*{id}" readonly>
+
+    <div>
+        Nội dung:
+        <input type="text" th:field="*{content}">
+        <span th:errors="*{content}"></span>
+    </div>
+
+    <div>
+        Hạn:
+        <input type="date" th:field="*{dueDate}">
+        <span th:errors="*{dueDate}"></span>
+    </div>
+
+    <div>
+        Status:
+        <input type="text" th:field="*{status}">
+    </div>
+
+    <div>
+        Priority:
+        <input type="text" th:field="*{priority}">
+    </div>
+
+    <button type="submit">Cập nhật</button>
+</form>
+
+<a href="/">Quay lại</a>
+
+</body>
+</html>
