@@ -1,5 +1,6 @@
 package re.todoapp.controller;
 
+import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -15,16 +16,6 @@ public class TodoController {
 
     @Autowired
     private TodoRepository repo;
-
-
-    @GetMapping("/")
-    public String list(Model model) {
-        model.addAttribute("todos", repo.findAll());
-        model.addAttribute("todo", new Todo());
-        return "todo-list";
-    }
-
-
     @PostMapping("/add")
     public String add(
             @Valid @ModelAttribute("todo") Todo todo,
@@ -82,5 +73,40 @@ public class TodoController {
 
         ra.addFlashAttribute("message", "Xóa thành công!");
         return "redirect:/";
+    }
+
+    @GetMapping("/welcome")
+    public String welcome() {
+        return "welcome";
+    }
+
+
+    @PostMapping("/save-name")
+    public String saveName(@RequestParam String name,
+                           HttpSession session) {
+
+        if (name == null || name.trim().isEmpty()) {
+            return "welcome";
+        }
+
+        session.setAttribute("ownerName", name);
+
+        return "redirect:/";
+    }
+    @GetMapping("/")
+    public String list(Model model,
+                       HttpSession session) {
+
+        String ownerName = (String) session.getAttribute("ownerName");
+
+        if (ownerName == null) {
+            return "redirect:/welcome";
+        }
+
+        model.addAttribute("ownerName", ownerName);
+        model.addAttribute("todos", repo.findAll());
+        model.addAttribute("todo", new Todo());
+
+        return "todo-list";
     }
 }

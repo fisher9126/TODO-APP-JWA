@@ -4,17 +4,20 @@
   <title>Todo List</title>
 </head>
 <body>
-
+<h3>Danh sách của: <span th:text="${ownerName}"></span></h3>
 <h2>Danh sách công việc</h2>
+<h2 th:text="#{title}"></h2>
 
+<a href="?lang=vi">VI</a> |
+<a href="?lang=en">EN</a>
 <p th:if="${message}" th:text="${message}"></p>
 
 <table border="1">
   <tr>
-    <th>Nội dung</th>
-    <th>Hạn</th>
-    <th>Status</th>
-    <th>Priority</th>
+    <th th:text="#{content}"></th>
+    <th th:text="#{dueDate}"></th>
+    <th th:text="#{status}"></th>
+    <th th:text="#{priority}"></th>
     <th>Action</th>
   </tr>
 
@@ -25,11 +28,11 @@
     <td th:text="${todo.priority}"></td>
 
     <td>
-      <a th:href="@{/edit/{id}(id=${todo.id})}">Sửa</a>
+      <a th:href="@{/edit/{id}(id=${todo.id})}" th:text="#{edit}"></a>
 
       <a th:href="@{/delete/{id}(id=${todo.id})}"
-         onclick="return confirm('Xóa thật không?')">
-        Xóa
+         onclick="return confirm('Xóa thật không?')"
+         th:text="#{delete}">
       </a>
     </td>
   </tr>
@@ -63,7 +66,7 @@
     <input type="text" th:field="*{priority}">
   </div>
 
-  <button type="submit">Thêm</button>
+  <button type="submit" th:text="#{add}"></button>
 </form>
 
 </body>
